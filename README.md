@@ -73,7 +73,9 @@ tools/                zero-dependency serve/build/test scripts
 
 ## Deployment
 
-Pushes to `main` run tests and deploy the static site to GitHub Pages via `.github/workflows/pages.yml`. No build step is required for the hosted site: the workflow publishes the repository root as-is. If Pages is not enabled yet, the workflow turns it on (`enablement: true`).
+Pushes to `dev` (and `main` once it receives the app) run tests and deploy the static site to GitHub Pages via `.github/workflows/pages.yml`. No build step is required for the hosted site: the workflow publishes the repository root as-is. If Pages is not enabled yet, the workflow turns it on (`enablement: true`).
+
+`main` is intentionally kept clean while the app is being fixed; active development happens on `dev`. The live demo is built from `dev` for now.
 
 ## Limitations
 
