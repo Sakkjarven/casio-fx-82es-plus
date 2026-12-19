@@ -142,7 +142,7 @@ async function handleLink(tag) {
   const relValue = (getAttr(tag, 'rel') || '').toLowerCase();
   const value = href.trim();
 
-  if (/\bmanifest\b/.test(relValue) || relValue.includes('apple-touch-icon')) {
+  if (/\bmanifest\b/.test(relValue) || relValue.includes('apple-touch-icon') || relValue.includes('canonical')) {
     warn('stripped <link rel="' + relValue + '"> for the single-file build');
     return '';
   }

@@ -6,7 +6,48 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ece9e0">
   <meta name="description" content="A Casio fx-82ES PLUS in the browser: Natural Display input and an exact math engine for fractions, radicals, pi, powers and trigonometry. Runs fully offline." data-i18n-content="app.description">
+  <meta name="robots" content="index, follow">
+  <meta name="keywords" content="Casio fx-82ES PLUS, web calculator, scientific calculator, Natural Display, exact fractions, surds, radicals, BigInt, PWA, offline calculator">
+  <link rel="canonical" href="https://sakkjarven.github.io/casio-fx-82es-plus/">
   <title>fx-82ES PLUS — Natural Display (web)</title>
+
+  <!-- Open Graph / social cards -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="fx-82ES PLUS — web edition">
+  <meta property="og:title" content="fx-82ES PLUS — Natural Display (web)">
+  <meta property="og:description" content="A Casio fx-82ES PLUS in the browser with exact fractions, surds, 2D Natural Display and offline PWA support.">
+  <meta property="og:url" content="https://sakkjarven.github.io/casio-fx-82es-plus/">
+  <meta property="og:image" content="https://sakkjarven.github.io/casio-fx-82es-plus/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Casio fx-82ES PLUS web calculator showing 3√3/2 + √2/3 = (9√3 + 2√2)/6">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="fx-82ES PLUS — Natural Display (web)">
+  <meta name="twitter:description" content="A Casio fx-82ES PLUS in the browser with exact fractions, surds, 2D Natural Display and offline PWA support.">
+  <meta name="twitter:image" content="https://sakkjarven.github.io/casio-fx-82es-plus/assets/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "fx-82ES PLUS — Natural Display (web)",
+    "alternateName": "Casio fx-82ES PLUS web calculator",
+    "url": "https://sakkjarven.github.io/casio-fx-82es-plus/",
+    "description": "A Casio fx-82ES PLUS in the browser: Natural Display input and an exact math engine for fractions, radicals, pi, powers and trigonometry. Runs fully offline.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "license": "https://opensource.org/licenses/MIT",
+    "screenshot": "https://sakkjarven.github.io/casio-fx-82es-plus/assets/screenshot-photo.webp",
+    "image": "https://sakkjarven.github.io/casio-fx-82es-plus/assets/og-image.png",
+    "author": { "@type": "Person", "name": "Egor Shadrin", "url": "https://github.com/Sakkjarven" },
+    "codeRepository": "https://github.com/Sakkjarven/casio-fx-82es-plus"
+  }
+  </script>
   <script>
     // Apply the saved skin before the first paint (the rest is wired up in js/app.js).
     try { if (localStorage.getItem('fx82.skin') === 'minimal') document.documentElement.dataset.skin = 'minimal'; } catch (e) {}
@@ -25,7 +66,7 @@
   <main class="stage">
     <header class="masthead">
       <div class="masthead-brand">
-        <span class="masthead-model">fx-82ES PLUS</span>
+        <h1 class="masthead-model">fx-82ES PLUS</h1>
         <span class="masthead-sub">NATURAL DISPLAY / WEB</span>
       </div>
       <span class="masthead-meta">COMP · OPEN SOURCE</span>

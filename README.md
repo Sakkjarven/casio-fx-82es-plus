@@ -4,6 +4,7 @@
 
 [![CI](https://github.com/Sakkjarven/casio-fx-82es-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/Sakkjarven/casio-fx-82es-plus/actions/workflows/ci.yml)
 [![Deploy](https://github.com/Sakkjarven/casio-fx-82es-plus/actions/workflows/pages.yml/badge.svg)](https://github.com/Sakkjarven/casio-fx-82es-plus/actions/workflows/pages.yml)
+[![Release](https://img.shields.io/github/v/release/Sakkjarven/casio-fx-82es-plus)](https://github.com/Sakkjarven/casio-fx-82es-plus/releases)
 
 A fan-made Casio fx-82ES PLUS in the browser: a faithful shell, live clickable keys, and an exact math engine underneath. No frameworks, no dependencies, works offline.
 
@@ -79,9 +80,9 @@ tools/                zero-dependency serve/build/test scripts
 
 ## Deployment
 
-Pushes to `dev` (and `main` once it receives the app) run tests and deploy the static site to GitHub Pages via `.github/workflows/pages.yml`. No build step is required for the hosted site: the workflow publishes the repository root as-is. If Pages is not enabled yet, the workflow turns it on (`enablement: true`).
+`main` is the stable branch. Pushes to `main` run tests and deploy the static site to GitHub Pages via `.github/workflows/pages.yml`. No build step is required for the hosted site: the workflow publishes the repository root as-is. If Pages is not enabled yet, the workflow turns it on (`enablement: true`).
 
-`main` is intentionally kept clean while the app is being fixed; active development happens on `dev`. The live demo is built from `dev` for now.
+`dev` is the development branch: CI runs on every push and pull request, and the Pages workflow can be run manually on `dev` for a preview. Releases are tagged (`vX.Y.Z`) and published on the [Releases](https://github.com/Sakkjarven/casio-fx-82es-plus/releases) page.
 
 ## Limitations
 

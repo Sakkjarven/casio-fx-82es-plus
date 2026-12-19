@@ -8,6 +8,12 @@ Thanks for your interest! This is a small vanilla project — please keep it tha
 - No frameworks and no runtime dependencies. Stick to plain HTML, CSS and JavaScript.
 - For larger changes or new features, open an issue first so we can agree on scope.
 
+## Branches and releases
+
+- `main` — stable branch, deployed to GitHub Pages; releases are tagged `vX.Y.Z`.
+- `dev` — day-to-day development; open pull requests against `dev`.
+- When `dev` is ready, merge it into `main`, tag the release commit (`git tag -a vX.Y.Z -m "vX.Y.Z"`), push the branch and tag, and publish a GitHub Release.
+
 ## Run and test
 
 Open `index.html`, or serve the folder:
