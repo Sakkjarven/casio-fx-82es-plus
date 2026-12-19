@@ -18,14 +18,28 @@
       'aria.calculator': 'Calculator',
       'aria.calcPhoto': 'Casio fx-82ES PLUS calculator, photo skin',
       'aria.calcMinimal': 'Casio fx-82ES PLUS calculator, minimal skin',
+      'aria.tools': 'Calculator tools',
+      'aria.close': 'Close',
+
+      'tools.history': 'History',
+      'tools.help': 'Guide',
+      'tools.setup': 'Setup',
 
       'brand.tagline': 'web edition',
       'brand.lead': 'A realistic de-branded shell, live keys — and an exact math engine underneath: fractions, radicals, π, powers and trigonometry.',
 
-      'underCalc': 'Click the keys or type on your keyboard. <kbd>Enter</kbd> = &quot;=&quot;, <kbd>Backspace</kbd> = DEL, <kbd>Esc</kbd> = AC.',
+      'underCalc': 'Click the keys or type on your keyboard. <kbd>Enter</kbd> = &quot;=&quot;, <kbd>Backspace</kbd> = DEL, <kbd>Esc</kbd> = AC, <kbd>↑</kbd>/<kbd>↓</kbd> = move between template slots.',
 
       'examples.title': 'Try it',
       'examples.screen': '3√3/2 + √2/3 — the screen example',
+
+      'help.title': 'Field guide',
+
+      'history.title': 'History',
+      'history.note': 'Click an entry to load it back into the display.',
+      'history.empty': 'No calculations yet.',
+      'history.clear': 'Clear history',
+      'history.done': 'Done',
 
       'features.title': 'What the engine can do',
       'features.fractions': '<b>Stacked fractions</b> — proper and mixed, any nesting, exact BigInt arithmetic.',
@@ -37,6 +51,8 @@
       'tips.title': 'Tips',
       'tips.frac.dt': 'Fraction',
       'tips.frac.dd': 'key <b>a/b</b>: type the numerator, then <kbd>↓</kbd> or <kbd>→</kbd> for the denominator. <kbd>Shift</kbd> + <b>a/b</b> gives a mixed number.',
+      'tips.replay.dt': 'Replay pad',
+      'tips.replay.dd': '<kbd>▲</kbd> and <kbd>▼</kbd> move between the slots of a fraction, power or root — from denominator straight to numerator. History has its own button.',
       'tips.pow.dt': 'Power',
       'tips.pow.dd': 'type the base and press <b>xʸ</b> — the cursor jumps to the exponent. <kbd>→</kbd> at the end of the exponent leaves the template.',
       'tips.root.dt': 'Root',
@@ -69,6 +85,7 @@
       'toast.mixedOn': 'Fractions: mixed (1 2/3)',
       'toast.mixedOff': 'Fractions: improper (5/3)',
       'toast.clr': 'CLR: memory, variables and history cleared',
+      'toast.historyCleared': 'History cleared',
       'toast.fact': 'FACT:',
       'toast.factNone': 'FACT: no value to factor',
       'toast.factInt': 'FACT works only for integers ≥ 2',
@@ -92,14 +109,28 @@
       'aria.calculator': 'Калькулятор',
       'aria.calcPhoto': 'Калькулятор Casio fx-82ES PLUS, фото-оформление',
       'aria.calcMinimal': 'Калькулятор Casio fx-82ES PLUS, минималистичное оформление',
+      'aria.tools': 'Инструменты калькулятора',
+      'aria.close': 'Закрыть',
+
+      'tools.history': 'История',
+      'tools.help': 'Справка',
+      'tools.setup': 'Настройка',
 
       'brand.tagline': 'веб-версия',
       'brand.lead': 'Реалистичный де-брендированный корпус, живые кнопки — и собственный точный движок: дроби, радикалы, π, степени и тригонометрия.',
 
-      'underCalc': 'Клик мышью по клавишам или ввод с клавиатуры. <kbd>Enter</kbd> = «=», <kbd>Backspace</kbd> = DEL, <kbd>Esc</kbd> = AC.',
+      'underCalc': 'Клик мышью по клавишам или ввод с клавиатуры. <kbd>Enter</kbd> = «=», <kbd>Backspace</kbd> = DEL, <kbd>Esc</kbd> = AC, <kbd>↑</kbd>/<kbd>↓</kbd> — переход между ячейками шаблона.',
 
       'examples.title': 'Попробовать',
       'examples.screen': '3√3/2 + √2/3 — пример с экрана',
+
+      'help.title': 'Справочник',
+
+      'history.title': 'История',
+      'history.note': 'Нажмите на запись, чтобы вернуть её на экран.',
+      'history.empty': 'Вычислений пока нет.',
+      'history.clear': 'Очистить историю',
+      'history.done': 'Готово',
 
       'features.title': 'Что умеет движок',
       'features.fractions': '<b>Дроби столбиком</b> — обычные и смешанные, любая вложенность, точные до BigInt.',
@@ -111,6 +142,8 @@
       'tips.title': 'Подсказки',
       'tips.frac.dt': 'Дробь',
       'tips.frac.dd': 'клавиша <b>a/b</b>: вводишь числитель, затем <kbd>↓</kbd> или <kbd>→</kbd> — знаменатель. <kbd>Shift</kbd> + <b>a/b</b> — смешанная дробь.',
+      'tips.replay.dt': 'Клавиши Replay',
+      'tips.replay.dd': '<kbd>▲</kbd> и <kbd>▼</kbd> перемещают между ячейками дроби, степени или корня — из знаменателя сразу в числитель. Для истории есть отдельная кнопка.',
       'tips.pow.dt': 'Степень',
       'tips.pow.dd': 'введи основание и нажми <b>xʸ</b> — курсор прыгнет в показатель. <kbd>→</kbd> в конце показателя выводит из шаблона.',
       'tips.root.dt': 'Корень',
@@ -143,6 +176,7 @@
       'toast.mixedOn': 'Дроби: смешанные (1 2/3)',
       'toast.mixedOff': 'Дроби: неправильные (5/3)',
       'toast.clr': 'CLR: память, переменные и история очищены',
+      'toast.historyCleared': 'История очищена',
       'toast.fact': 'FACT:',
       'toast.factNone': 'FACT: нет значения для разложения',
       'toast.factInt': 'FACT работает только для целых чисел ≥ 2',

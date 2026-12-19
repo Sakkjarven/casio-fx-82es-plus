@@ -43,15 +43,19 @@
 
   // ---------------------------------------------------------------- DOM refs
   const lcd = $('lcd');
-  const lcdBody = $('lcd-body');
   const inputScroll = $('input-scroll');
   const inputLine = $('input-line');
-  const resultLine = $('result-line');
+  const resultScroll = $('result-scroll');
   const resultInner = $('result-inner');
   const stShift = $('st-shift'), stAlpha = $('st-alpha'), stHyp = $('st-hyp');
   const stM = $('st-m'), stSto = $('st-sto'), stAngle = $('st-angle'), stTri = $('st-tri');
   const toastEl = $('toast');
   const settingsBackdrop = $('settings-backdrop');
+  const helpBackdrop = $('help-backdrop');
+  const historyBackdrop = $('history-backdrop');
+  const historyListEl = $('history-list');
+  const historyEmptyEl = $('history-empty');
+  const historyCountEl = $('history-count');
   const hotspotsEl = $('hotspots');
   const calculatorEl = $('calculator');
   const shellPicture = document.querySelector('.shell-picture');
@@ -122,6 +126,9 @@
   function isZero(v) { return v.exact ? v.exact.isZero() : v.num() === 0; }
 
   // ---------------------------------------------------------------- LCD rendering
+  let resultFresh = false;
+  let resultFittedHTML = '';
+
   function renderStatus() {
     stShift.classList.toggle('on', state.shift);
     stAlpha.classList.toggle('on', state.alpha);
@@ -131,24 +138,118 @@
     stSto.textContent = pending || 'STO';
     stSto.classList.toggle('on', !!pending);
     stAngle.textContent = state.angle;
-    const up = state.viewingResult ? state.history.length > 0 : state.historyPos > 0;
-    const down = state.viewingResult ? false : state.historyPos < state.history.length - 1;
-    stTri.textContent = (up ? '▲' : '') + (down ? '▼' : '');
+    // ▲/▼ indicate available vertical movement between template slots
+    // (fraction numerator/denominator, power base/exponent, root, logbase).
+    stTri.textContent = (canMoveVertical('up') ? '▲' : '') + (canMoveVertical('down') ? '▼' : '');
+    if (historyCountEl) historyCountEl.textContent = String(state.history.length);
   }
 
-  function fitResult() {
+  function cloneCursor(cur) {
+    return { path: cur.path.map(s => ({ nodeIdx: s.nodeIdx, slot: s.slot })), index: cur.index };
+  }
+
+  function cursorAtEndClone() {
+    const cur = { path: [], index: 0 };
+    let seq = state.expr;
+    let last = seq[seq.length - 1];
+    while (last) {
+      const order = D.slotOrder(last);
+      if (!order.length) break;
+      const slot = order[order.length - 1];
+      cur.path.push({ nodeIdx: seq.length - 1, slot });
+      seq = D.getSlots(last)[slot];
+      last = seq[seq.length - 1];
+    }
+    cur.index = seq.length;
+    return cur;
+  }
+
+  // Whether ▲/▼ would actually move between template slots right now
+  // (probed on a cloned cursor, so the real cursor is never mutated).
+  function canMoveVertical(dir) {
+    if (!state.expr.length) return false;
+    const base = state.viewingResult ? cursorAtEndClone() : cloneCursor(state.cursor);
+    if (!base.path.length) return false;
+    return dir === 'up' ? D.moveUp(state.expr, base) : D.moveDown(state.expr, base);
+  }
+
+  function resetResultSizing() {
     resultInner.style.transform = 'none';
+    resultInner.style.fontSize = '';
+    resultInner.style.width = '';
+    resultInner.style.minWidth = '';
+    resultInner.style.flex = '';
+    if (resultScroll) {
+      resultScroll.style.overflowY = '';
+      resultScroll.style.justifyContent = '';
+    }
+  }
+
+  const RESULT_FLOOR = 0.62;
+  function fitResult() {
+    resetResultSizing();
+    if (!resultScroll) return;
     if (!state.viewingResult || !state.result || state.result.error) return;
-    const availW = resultLine.clientWidth - 4;
-    const availH = lcdBody.clientHeight * 0.63;
+    const availW = resultScroll.clientWidth;
+    const availH = resultScroll.clientHeight;
+    if (availW <= 0 || availH <= 0) return;
+    let scale = 1;
+    for (let pass = 0; pass < 3; pass++) {
+      const w = resultInner.scrollWidth;
+      const h = resultInner.scrollHeight;
+      if (!w || !h) return;
+      const need = Math.min(1, availW / w, availH / h);
+      if (need >= 0.995) break;
+      const target = Math.max(RESULT_FLOOR, scale * need);
+      if (target >= scale - 0.003) break;
+      scale = target;
+      // Shrink the font (not just a CSS transform) so layout width/height
+      // really changes and the scroll area takes over past the floor.
+      resultInner.style.fontSize = (scale * 100) + '%';
+    }
     const w = resultInner.scrollWidth;
     const h = resultInner.scrollHeight;
-    if (!w || !h) return;
-    let s = Math.min(1, availW / w, availH / h);
-    if (s < 0.995) {
-      s = Math.max(0.3, s);
-      resultInner.style.transform = 'scale(' + s + ')';
+    if (w > availW + 0.5 || h > availH + 0.5) {
+      // Past the readable floor: stop shrinking and let #result-scroll scroll
+      // the result instead of clipping it. flex: 0 0 auto keeps the flex item
+      // at its natural size (the flex column would otherwise shrink it).
+      resultInner.style.flex = '0 0 auto';
+      resultInner.style.width = 'max-content';
+      resultInner.style.minWidth = '100%';
+      if (h > availH + 0.5) {
+        // justify-content: flex-end would make the top unreachable when tall.
+        resultScroll.style.overflowY = 'auto';
+        resultScroll.style.justifyContent = 'flex-start';
+      }
     }
+  }
+
+  function isRtl(el) {
+    return el && getComputedStyle(el).direction === 'rtl';
+  }
+
+  // The result ends on the right. #result-scroll is an RTL scroller, where
+  // scrollLeft 0 is the right edge and negative values scroll toward the left.
+  function scrollResultToEnd() {
+    if (!resultScroll) return;
+    resultScroll.scrollLeft = isRtl(resultScroll) ? 0 : resultScroll.scrollWidth;
+  }
+
+  function scrollResultToStart() {
+    if (!resultScroll) return;
+    resultScroll.scrollLeft = isRtl(resultScroll) ? -resultScroll.scrollWidth : 0;
+  }
+
+  // A vertical mouse wheel over an overflowing result pans it horizontally,
+  // so desktop users don't have to grab the thin scrollbar.
+  if (resultScroll) {
+    resultScroll.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || e.altKey || e.metaKey) return;
+      if (resultScroll.scrollWidth <= resultScroll.clientWidth + 1) return;
+      if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      resultScroll.scrollLeft += (isRtl(resultScroll) ? -1 : 1) * e.deltaY;
+    }, { passive: false });
   }
 
   function scrollCaretIntoView() {
@@ -164,6 +265,7 @@
 
   function render() {
     renderStatus();
+    if (isDialogOpen(historyBackdrop)) renderHistoryList();
     if (!state.powered) {
       lcd.classList.add('off');
       return;
@@ -184,21 +286,39 @@
       const r = state.result;
       if (r.error) {
         resultInner.innerHTML = r.error;
-        resultInner.style.transform = 'none';
+        resultFittedHTML = '';
+        resetResultSizing();
+        scrollResultToStart();
+        resultFresh = false;
       } else {
-        resultInner.innerHTML = D.formatResultHTML(r.val, r.mode, { mixed: state.mixed });
+        const html = D.formatResultHTML(r.val, r.mode, { mixed: state.mixed });
+        const fresh = resultFresh || html !== resultFittedHTML;
+        if (fresh) {
+          resultInner.innerHTML = html;
+          resultFittedHTML = html;
+        }
+        const prevScroll = resultScroll ? resultScroll.scrollLeft : 0;
         fitResult();
+        // Only a new evaluation jumps to the end (where the result finishes);
+        // unrelated renders and resizes keep the user's manual scroll position.
+        if (fresh) scrollResultToEnd();
+        else if (resultScroll) resultScroll.scrollLeft = prevScroll;
+        resultFresh = false;
       }
       inputScroll.scrollLeft = inputScroll.scrollWidth;
     } else if (editingEmpty) {
       inputLine.innerHTML = D.renderEditor(state.expr, state.cursor);
       resultInner.innerHTML = '0';
-      resultInner.style.transform = 'none';
+      resultFittedHTML = '';
+      resetResultSizing();
+      scrollResultToStart();
       inputScroll.scrollLeft = 0;
     } else {
       inputLine.innerHTML = D.renderEditor(state.expr, state.cursor);
       resultInner.innerHTML = '';
-      resultInner.style.transform = 'none';
+      resultFittedHTML = '';
+      resetResultSizing();
+      scrollResultToStart();
       scrollCaretIntoView();
     }
   }
@@ -290,6 +410,7 @@
       state.historyPos = state.history.length;
     }
     state.viewingResult = true;
+    resultFresh = true;
   }
 
   function getCurrentValue() {
@@ -474,17 +595,57 @@
     for (const r of document.querySelectorAll('input[name="lang"]')) r.checked = (r.value === (I18N ? I18N.getLang() : 'en'));
   }
 
-  // ---------------------------------------------------------------- settings dialog
+  // ---------------------------------------------------------------- dialogs
+  const DIALOGS = [
+    { backdrop: settingsBackdrop, close: () => closeSettings() },
+    { backdrop: helpBackdrop, close: () => closeHelp() },
+    { backdrop: historyBackdrop, close: () => closeHistory() },
+  ];
+  let dialogOpener = null;
+
+  function isDialogOpen(backdrop) { return !!backdrop && !backdrop.hidden; }
+
+  function anyDialogOpen() {
+    return isDialogOpen(settingsBackdrop) || isDialogOpen(helpBackdrop) || isDialogOpen(historyBackdrop);
+  }
+
+  function openDialog(backdrop, focusId) {
+    for (const d of DIALOGS) {
+      if (d.backdrop && d.backdrop !== backdrop) d.backdrop.hidden = true;
+    }
+    const active = document.activeElement;
+    if (active && active !== document.body && typeof active.focus === 'function') dialogOpener = active;
+    backdrop.hidden = false;
+    const focusEl = focusId ? $(focusId) : null;
+    if (focusEl) focusEl.focus();
+  }
+
+  function closeDialog(backdrop) {
+    if (!backdrop) return;
+    backdrop.hidden = true;
+    if (dialogOpener && typeof dialogOpener.focus === 'function' && document.contains(dialogOpener)) {
+      try { dialogOpener.focus(); } catch (e) { /* ignore */ }
+    }
+    dialogOpener = null;
+  }
+
+  function closeTopDialog() {
+    if (isDialogOpen(settingsBackdrop)) { closeSettings(); return true; }
+    if (isDialogOpen(helpBackdrop)) { closeHelp(); return true; }
+    if (isDialogOpen(historyBackdrop)) { closeHistory(); return true; }
+    return false;
+  }
+
+  // ---- settings
   function openSettings() {
     for (const r of document.querySelectorAll('input[name="angle"]')) r.checked = (r.value === state.angle);
     for (const r of document.querySelectorAll('input[name="mixed"]')) r.checked = ((r.value === '1') === state.mixed);
     for (const r of document.querySelectorAll('input[name="skin"]')) r.checked = (r.value === skin);
     for (const r of document.querySelectorAll('input[name="lang"]')) r.checked = (r.value === (I18N ? I18N.getLang() : 'en'));
-    settingsBackdrop.hidden = false;
-    $('settings-close').focus();
+    openDialog(settingsBackdrop, 'settings-close');
   }
   function closeSettings() {
-    settingsBackdrop.hidden = true;
+    closeDialog(settingsBackdrop);
     render();
   }
   for (const r of document.querySelectorAll('input[name="angle"]')) {
@@ -499,8 +660,78 @@
   for (const r of document.querySelectorAll('input[name="lang"]')) {
     r.addEventListener('change', () => { if (r.checked) applyLanguage(r.value, true); });
   }
+
+  // ---- help
+  function openHelp() { openDialog(helpBackdrop, 'help-close'); }
+  function closeHelp() { closeDialog(helpBackdrop); }
+
+  // ---- history
+  const HISTORY_SHOW_MAX = 40;
+  function renderHistoryList() {
+    if (!historyListEl) return;
+    const total = state.history.length;
+    if (historyCountEl) historyCountEl.textContent = String(total);
+    if (historyEmptyEl) historyEmptyEl.hidden = total > 0;
+    const from = Math.max(0, total - HISTORY_SHOW_MAX);
+    let html = '';
+    for (let i = total - 1; i >= from; i--) {
+      html += '<li><button type="button" data-history-index="' + i + '">' +
+        D.renderSeq(state.history[i], null) + '</button></li>';
+    }
+    historyListEl.innerHTML = html;
+  }
+
+  function loadHistoryEntry(index) {
+    const entry = state.history[index];
+    if (!entry) return;
+    state.expr = D.deepClone(entry);
+    state.viewingResult = false;
+    state.result = null;
+    state.historyPos = index;
+    state.shift = state.alpha = state.hyp = false;
+    state.stoPending = state.rclPending = false;
+    placeCursorAtRootEnd();
+    closeHistory();
+    render();
+  }
+
+  function clearHistoryOnly() {
+    state.history = [];
+    state.historyPos = 0;
+    render();
+    showToast(t('toast.historyCleared'));
+  }
+
+  function openHistory() {
+    renderHistoryList();
+    openDialog(historyBackdrop, 'history-close');
+  }
+  function closeHistory() { closeDialog(historyBackdrop); }
+
+  if (historyListEl) {
+    historyListEl.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest('button[data-history-index]') : null;
+      if (!btn || !historyListEl.contains(btn)) return;
+      const index = Number(btn.dataset.historyIndex);
+      if (!Number.isInteger(index)) return;
+      loadHistoryEntry(index);
+    });
+  }
+
+  // ---- dialog buttons + backdrop clicks
+  $('settings-open').addEventListener('click', openSettings);
   $('settings-close').addEventListener('click', closeSettings);
-  settingsBackdrop.addEventListener('click', (e) => { if (e.target === settingsBackdrop) closeSettings(); });
+  $('settings-done').addEventListener('click', closeSettings);
+  $('help-open').addEventListener('click', openHelp);
+  $('help-close').addEventListener('click', closeHelp);
+  $('help-done').addEventListener('click', closeHelp);
+  $('history-open').addEventListener('click', openHistory);
+  $('history-close').addEventListener('click', closeHistory);
+  $('history-done').addEventListener('click', closeHistory);
+  $('history-clear').addEventListener('click', clearHistoryOnly);
+  for (const d of DIALOGS) {
+    if (d.backdrop) d.backdrop.addEventListener('click', (e) => { if (e.target === d.backdrop) d.close(); });
+  }
 
   // ---------------------------------------------------------------- key dispatch
   const VAR_BY_KEY = { neg: 'A', dms: 'B', hyp: 'C', sin: 'D', cos: 'E', tan: 'F', rparen: 'X', sd: 'Y', mplus: 'M' };
@@ -593,16 +824,18 @@
 
       case 'pad-up':
       case 'pad-down': {
-        const dir = id === 'pad-up' ? -1 : 1;
+        const up = id === 'pad-up';
         if (state.viewingResult) {
-          if (browseHistory(dir)) render(); else bump();
+          if (!state.expr.length) { bump(); return; }
+          // Leaving result view: enter the nearest (last) template slot so a
+          // second press can move vertically to the paired slot.
+          beginInput('edit');
+          render();
           return;
         }
-        if (state.cursor.path.length > 0) {
-          const moved = dir < 0 ? D.moveUp(state.expr, state.cursor) : D.moveDown(state.expr, state.cursor);
-          if (moved) { render(); return; }
-        }
-        if (browseHistory(dir)) render(); else bump();
+        const moved = up ? D.moveUp(state.expr, state.cursor) : D.moveDown(state.expr, state.cursor);
+        if (!moved) bump();
+        render();
         return;
       }
 
@@ -749,16 +982,18 @@
     render();
   }
   for (const btn of document.querySelectorAll('.chip[data-example]')) {
-    btn.addEventListener('click', () => { loadExample(btn.dataset.example); btn.blur(); });
+    btn.addEventListener('click', () => { closeHelp(); loadExample(btn.dataset.example); btn.blur(); });
   }
 
   // ---------------------------------------------------------------- keyboard
   window.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.altKey || e.metaKey) return;
-    if (!settingsBackdrop.hidden) {
-      if (e.key === 'Escape') { e.preventDefault(); closeSettings(); }
+    if (anyDialogOpen()) {
+      if (e.key === 'Escape') { e.preventDefault(); closeTopDialog(); }
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') e.preventDefault();
       return;
     }
+    if (e.key === 'F1') { e.preventDefault(); openHelp(); return; }
     const t = e.target;
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
     const k = e.key;
@@ -813,6 +1048,13 @@
     get toast() { return toastEl.textContent; },
     get skin() { return skin; },
     get lang() { return I18N ? I18N.getLang() : 'en'; },
+    get historyCount() { return state.history.length; },
+    get activeDialog() {
+      if (isDialogOpen(settingsBackdrop)) return 'settings';
+      if (isDialogOpen(helpBackdrop)) return 'help';
+      if (isDialogOpen(historyBackdrop)) return 'history';
+      return null;
+    },
   };
 
   // init (skin/language are applied before the first render to avoid a flash)

@@ -78,6 +78,20 @@ D.moveRight(expr, cur); ok(cur.path[0].slot === 'den', '→ num->den'); type('2'
 ok(symStr(val()) === '0|1=3/2', '1 1/2 = 3/2', symStr(val()));
 console.log('    html:', html());
 
+// 7b. vertical cursor movement between fraction slots
+reset(); D.insertFrac(expr, cur, false); type('5'); D.moveRight(expr, cur); type('3');
+ok(cur.path.length === 1 && cur.path[0].slot === 'den' && cur.index === 1, '5/3 cursor sits in denominator');
+ok(D.moveUp(expr, cur) && cur.path[0].slot === 'num' && cur.index === 1, '▲ jumps denominator -> numerator');
+ok(D.moveDown(expr, cur) && cur.path[0].slot === 'den' && cur.index === 1, '▼ jumps numerator -> denominator');
+reset(); D.insertFrac(expr, cur, true); type('1');
+D.moveRight(expr, cur); type('2'); D.moveRight(expr, cur); type('3');
+ok(D.moveUp(expr, cur) && cur.path[0].slot === 'num', '▲ mixed den -> num');
+ok(D.moveUp(expr, cur) && cur.path[0].slot === 'whole', '▲ mixed num -> whole');
+ok(D.moveDown(expr, cur) && cur.path[0].slot === 'num', '▼ mixed whole -> num');
+reset(); type('2'); D.insertPow(expr, cur); type('3');
+ok(cur.path[0].slot === 'exp' && D.moveUp(expr, cur) && cur.path[0].slot === 'base', '▲ power exponent -> base');
+ok(D.moveDown(expr, cur) && cur.path[0].slot === 'exp', '▼ power base -> exponent');
+
 // 8. pow with empty base
 reset(); D.insertPow(expr, cur);
 ok(cur.path.length === 1 && cur.path[0].slot === 'base', 'pow at empty enters base');

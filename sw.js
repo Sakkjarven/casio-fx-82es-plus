@@ -2,7 +2,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'fx82es-plus-cache-';
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 
 /* Core app shell. Optional files (i18n, photo assets, icons) are allowed to 404:
