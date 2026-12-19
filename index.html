@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="photo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c0e13">
+  <meta name="description" content="A Casio fx-82ES PLUS in the browser: Natural Display input and an exact math engine for fractions, radicals, pi, powers and trigonometry. Runs fully offline." data-i18n-content="app.description">
+  <title>fx-82ES PLUS — Natural Display (web)</title>
+  <script>
+    // Apply the saved skin before the first paint (the rest is wired up in js/app.js).
+    try { if (localStorage.getItem('fx82.skin') === 'minimal') document.documentElement.dataset.skin = 'minimal'; } catch (e) {}
+  </script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='2' width='48' height='60' rx='9' fill='%23232733'/%3E%3Crect x='15' y='9' width='34' height='13' rx='2' fill='%23cfe2e0'/%3E%3Cg fill='%239d92ff'%3E%3Ccircle cx='20' cy='30' r='3'/%3E%3Ccircle cx='32' cy='30' r='3'/%3E%3Ccircle cx='44' cy='30' r='3'/%3E%3Ccircle cx='20' cy='40' r='3'/%3E%3Ccircle cx='32' cy='40' r='3'/%3E%3Ccircle cx='44' cy='40' r='3'/%3E%3Ccircle cx='20' cy='50' r='3'/%3E%3Ccircle cx='32' cy='50' r='3'/%3E%3Ccircle cx='44' cy='50' r='3'/%3E%3C/g%3E%3Crect x='39' y='46' width='15' height='9' rx='3' fill='%23f0a63c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="fx-82ES PLUS">
+</head>
+<body data-skin="photo">
+  <div class="desk-glow" aria-hidden="true"></div>
+  <main class="stage">
+    <section class="calc-column" aria-label="Calculator" data-i18n-aria-label="aria.calculator">
+      <div class="calc-wrap">
+        <div class="calculator" id="calculator" aria-label="Casio fx-82ES PLUS calculator, photo skin">
+          <picture class="shell-picture">
+            <source srcset="assets/calc-shell-photo.webp" type="image/webp">
+            <img class="shell" src="assets/calc-shell-photo.png" alt="De-branded Casio fx-82ES PLUS shell" draggable="false" ondragstart="return false">
+          </picture>
+
+          <!-- Minimal skin: the case, screen recess and replay pad are drawn in CSS -->
+          <div class="case-art" aria-hidden="true">
+            <div class="case-screen"></div>
+            <div class="case-print">
+              <span class="case-brand">OPEN SOURCE</span>
+              <span class="case-model">Natural Display</span>
+              <span class="case-sub">WEB CALCULATOR</span>
+            </div>
+            <div class="case-legend"><span class="lg-shift">SHIFT</span> 2nd<span class="lg-dot">·</span><span class="lg-alpha">ALPHA</span> α</div>
+            <div class="case-dpad"></div>
+          </div>
+
+          <!-- Dynamic LCD cover -->
+          <div class="lcd" id="lcd" aria-live="polite">
+            <div class="lcd-status">
+              <span class="st-left">
+                <span class="ind" id="st-shift">S</span>
+                <span class="ind" id="st-alpha">A</span>
+                <span class="ind" id="st-hyp">HYP</span>
+                <span class="ind" id="st-m">M</span>
+                <span class="ind" id="st-sto">STO</span>
+              </span>
+              <span class="st-angle" id="st-angle">D</span>
+              <span class="st-right">
+                <span class="st-math">Math</span>
+                <span class="st-tri" id="st-tri"></span>
+              </span>
+            </div>
+            <div class="lcd-body" id="lcd-body">
+              <div class="input-scroll" id="input-scroll">
+                <div class="input-track"><div class="input-line" id="input-line"></div></div>
+              </div>
+              <div class="result-line" id="result-line">
+                <div class="result-inner" id="result-inner"></div>
+              </div>
+            </div>
+            <div class="lcd-off-label">OFF</div>
+          </div>
+
+          <!-- Clickable hotspots over every physical key -->
+          <div class="hotspots" id="hotspots"></div>
+        </div>
+        <div class="calc-shadow" aria-hidden="true"></div>
+      </div>
+      <p class="under-calc" data-i18n-html="underCalc">Click the keys or type on your keyboard. <kbd>Enter</kbd> = “=”, <kbd>Backspace</kbd> = DEL, <kbd>Esc</kbd> = AC.</p>
+    </section>
+
+    <aside class="side">
+      <header class="brand">
+        <div class="brand-badge">COMP · Natural-V.P.A.M.</div>
+        <h1>fx-82ES PLUS <span data-i18n="brand.tagline">web edition</span></h1>
+        <p class="lead" data-i18n="brand.lead">A faithful Casio shell, live keys — and an exact math engine underneath: fractions, radicals, π, powers and trigonometry.</p>
+      </header>
+
+      <div class="card">
+        <h2 data-i18n="examples.title">Try it</h2>
+        <div class="examples" id="examples">
+          <button class="chip" type="button" data-example="screen" data-i18n="examples.screen">3√3/2 + √2/3 — the screen example</button>
+          <button class="chip" type="button" data-example="fractions">1/2 + 1/3</button>
+          <button class="chip" type="button" data-example="nested">(1/2)/(3/4)</button>
+          <button class="chip" type="button" data-example="powers">2¹⁰ + √12</button>
+          <button class="chip" type="button" data-example="trig">sin²30° + cos²30°</button>
+          <button class="chip" type="button" data-example="square">(1 + √2)²</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="features.title">What the engine can do</h2>
+        <ul class="features">
+          <li data-i18n-html="features.fractions"><b>Stacked fractions</b> — proper and mixed, any nesting, exact BigInt arithmetic.</li>
+          <li data-i18n-html="features.radicals"><b>Radicals and π</b> — <span class="eq">3√3/2 + √2/3 → (9√3 + 2√2)/6</span>, <span class="eq">1/(√3−1) → (1+√3)/2</span>.</li>
+          <li data-i18n-html="features.powers"><b>Powers, roots, logs</b> — x², x³, xʸ, ⁿ√, ∛, log, ln, logₐb, 10ˣ, eˣ.</li>
+          <li data-i18n-html="features.trig"><b>Trigonometry</b> — DEG/RAD/GRAD, exact values (sin 30° = 1/2, cos 30° = √3/2), inverse and hyperbolic.</li>
+          <li data-i18n-html="features.native"><b>Calculator-native</b> — S⇔D, Ans, memory M+/M−, variables A–F, X, Y, factorial, %, nPr/nCr, history.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="tips.title">Tips</h2>
+        <dl class="tips">
+          <div>
+            <dt data-i18n="tips.frac.dt">Fraction</dt>
+            <dd data-i18n-html="tips.frac.dd">key <b>a/b</b>: type the numerator, then <kbd>↓</kbd> or <kbd>→</kbd> for the denominator. <kbd>Shift</kbd> + <b>a/b</b> gives a mixed number.</dd>
+          </div>
+          <div>
+            <dt data-i18n="tips.pow.dt">Power</dt>
+            <dd data-i18n-html="tips.pow.dd">type the base and press <b>xʸ</b> — the cursor jumps to the exponent. <kbd>→</kbd> at the end of the exponent leaves the template.</dd>
+          </div>
+          <div>
+            <dt data-i18n="tips.root.dt">Root</dt>
+            <dd data-i18n-html="tips.root.dd"><b>√</b> inserts a square root; <kbd>Shift</kbd>+<b>√</b> gives ∛; <kbd>Shift</kbd>+<b>xʸ</b> gives an nth root.</dd>
+          </div>
+          <div>
+            <dt data-i18n="tips.sd.dt">S⇔D</dt>
+            <dd data-i18n-html="tips.sd.dd">toggles exact form (fraction, √, π) and decimal. <kbd>Shift</kbd>+<b>S⇔D</b> switches mixed/improper fractions.</dd>
+          </div>
+          <div>
+            <dt data-i18n="tips.kb.dt">Keyboard</dt>
+            <dd data-i18n-html="tips.kb.dd"><kbd>0-9</kbd>, <kbd>+ - * /</kbd>, <kbd>( )</kbd>, <kbd>^</kbd>, <kbd>r</kbd> √, <kbd>f</kbd> fraction, <kbd>p</kbd> π, <kbd>s c t</kbd> sin/cos/tan, <kbd>!</kbd>, <kbd>%</kbd>.</dd>
+          </div>
+        </dl>
+      </div>
+    </aside>
+  </main>
+
+  <!-- MODE / SETUP dialog -->
+  <div class="modal-backdrop" id="settings-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <h3 id="settings-title">MODE / SETUP</h3>
+      <p class="modal-note" data-i18n-html="settings.note">Main mode <b>COMP</b> (calculate) is active. Angle, fraction display, skin and language are set here.</p>
+
+      <fieldset>
+        <legend data-i18n="settings.skin.legend">Skin</legend>
+        <label><input type="radio" name="skin" value="photo" checked><span data-i18n="settings.skin.photo">Photo — realistic Casio shell</span></label>
+        <label><input type="radio" name="skin" value="minimal"><span data-i18n="settings.skin.minimal">Minimal — clean CSS case</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="settings.lang.legend">Language</legend>
+        <label><input type="radio" name="lang" value="en" checked><span data-i18n="settings.lang.en">English</span></label>
+        <label><input type="radio" name="lang" value="ru"><span data-i18n="settings.lang.ru">Русский</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="settings.angle.legend">Angle unit</legend>
+        <label><input type="radio" name="angle" value="D" checked><span data-i18n="settings.angle.deg">Degrees (DEG) — default</span></label>
+        <label><input type="radio" name="angle" value="R"><span data-i18n="settings.angle.rad">Radians (RAD)</span></label>
+        <label><input type="radio" name="angle" value="G"><span data-i18n="settings.angle.grad">Gradians (GRAD)</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="settings.frac.legend">Exact fractions in results</legend>
+        <label><input type="radio" name="mixed" value="0" checked><span data-i18n="settings.frac.improper">Improper (5/3)</span></label>
+        <label><input type="radio" name="mixed" value="1"><span data-i18n="settings.frac.mixed">Mixed (1 2/3)</span></label>
+      </fieldset>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="install-app" type="button" hidden data-i18n="settings.install">Install app</button>
+        <button class="btn" id="settings-close" type="button" data-i18n="settings.done">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/natural.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/keypad.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>
