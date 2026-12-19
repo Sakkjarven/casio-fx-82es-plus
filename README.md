@@ -1,0 +1,1 @@
+# casio-fx-82es-plus
