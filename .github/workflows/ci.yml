@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests & build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build single-file release
+        run: npm run build
+
+      - name: Verify single-file output
+        run: |
+          FILE=dist/fx-82es-plus.html
+          test -f "$FILE"
+          size=$(wc -c < "$FILE")
+          echo "$FILE: $size bytes"
+          test "$size" -gt 20000

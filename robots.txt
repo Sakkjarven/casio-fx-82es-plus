@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sakkjarven.github.io/casio-fx-82es-plus/sitemap.xml

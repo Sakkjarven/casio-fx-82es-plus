@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="photo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ece9e0">
+  <meta name="description" content="A Casio fx-82ES PLUS in the browser: Natural Display input and an exact math engine for fractions, radicals, pi, powers and trigonometry. Runs fully offline." data-i18n-content="app.description">
+  <meta name="robots" content="index, follow">
+  <meta name="keywords" content="Casio fx-82ES PLUS, web calculator, scientific calculator, Natural Display, exact fractions, surds, radicals, BigInt, PWA, offline calculator">
+  <link rel="canonical" href="https://sakkjarven.github.io/casio-fx-82es-plus/">
+  <title>fx-82ES PLUS — Natural Display (web)</title>
+
+  <!-- Open Graph / social cards -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="fx-82ES PLUS — web edition">
+  <meta property="og:title" content="fx-82ES PLUS — Natural Display (web)">
+  <meta property="og:description" content="A Casio fx-82ES PLUS in the browser with exact fractions, surds, 2D Natural Display and offline PWA support.">
+  <meta property="og:url" content="https://sakkjarven.github.io/casio-fx-82es-plus/">
+  <meta property="og:image" content="https://sakkjarven.github.io/casio-fx-82es-plus/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Casio fx-82ES PLUS web calculator showing 3√3/2 + √2/3 = (9√3 + 2√2)/6">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="fx-82ES PLUS — Natural Display (web)">
+  <meta name="twitter:description" content="A Casio fx-82ES PLUS in the browser with exact fractions, surds, 2D Natural Display and offline PWA support.">
+  <meta name="twitter:image" content="https://sakkjarven.github.io/casio-fx-82es-plus/assets/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "fx-82ES PLUS — Natural Display (web)",
+    "alternateName": "Casio fx-82ES PLUS web calculator",
+    "url": "https://sakkjarven.github.io/casio-fx-82es-plus/",
+    "description": "A Casio fx-82ES PLUS in the browser: Natural Display input and an exact math engine for fractions, radicals, pi, powers and trigonometry. Runs fully offline.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "license": "https://opensource.org/licenses/MIT",
+    "screenshot": "https://sakkjarven.github.io/casio-fx-82es-plus/assets/screenshot-photo.webp",
+    "image": "https://sakkjarven.github.io/casio-fx-82es-plus/assets/og-image.png",
+    "author": { "@type": "Person", "name": "Egor Shadrin", "url": "https://github.com/Sakkjarven" },
+    "codeRepository": "https://github.com/Sakkjarven/casio-fx-82es-plus"
+  }
+  </script>
+  <script>
+    // Apply the saved skin before the first paint (the rest is wired up in js/app.js).
+    try { if (localStorage.getItem('fx82.skin') === 'minimal') document.documentElement.dataset.skin = 'minimal'; } catch (e) {}
+  </script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='2' width='48' height='60' rx='9' fill='%23232733'/%3E%3Crect x='15' y='9' width='34' height='13' rx='2' fill='%23cfe2e0'/%3E%3Cg fill='%239d92ff'%3E%3Ccircle cx='20' cy='30' r='3'/%3E%3Ccircle cx='32' cy='30' r='3'/%3E%3Ccircle cx='44' cy='30' r='3'/%3E%3Ccircle cx='20' cy='40' r='3'/%3E%3Ccircle cx='32' cy='40' r='3'/%3E%3Ccircle cx='44' cy='40' r='3'/%3E%3Ccircle cx='20' cy='50' r='3'/%3E%3Ccircle cx='32' cy='50' r='3'/%3E%3Ccircle cx='44' cy='50' r='3'/%3E%3C/g%3E%3Crect x='39' y='46' width='15' height='9' rx='3' fill='%23f0a63c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="fx-82ES PLUS">
+</head>
+<body data-skin="photo">
+  <main class="stage">
+    <header class="masthead">
+      <div class="masthead-brand">
+        <h1 class="masthead-model">fx-82ES PLUS</h1>
+        <span class="masthead-sub">NATURAL DISPLAY / WEB</span>
+      </div>
+      <span class="masthead-meta">COMP · OPEN SOURCE</span>
+    </header>
+
+    <div class="workbench">
+      <section class="calc-column" aria-label="Calculator" data-i18n-aria-label="aria.calculator">
+        <div class="calc-wrap">
+          <div class="calculator" id="calculator" aria-label="Casio fx-82ES PLUS calculator, photo skin">
+            <picture class="shell-picture">
+              <source srcset="assets/calc-shell-photo.webp" type="image/webp">
+              <img class="shell" src="assets/calc-shell-photo.png" alt="De-branded Casio fx-82ES PLUS shell" draggable="false" ondragstart="return false">
+            </picture>
+
+            <!-- Minimal skin: the case, screen recess and replay pad are drawn in CSS -->
+            <div class="case-art" aria-hidden="true">
+              <div class="case-screen"></div>
+              <div class="case-print">
+                <span class="case-brand">OPEN SOURCE</span>
+                <span class="case-model">Natural Display</span>
+                <span class="case-sub">WEB CALCULATOR</span>
+              </div>
+              <div class="case-legend"><span class="lg-shift">SHIFT</span> 2nd<span class="lg-dot">·</span><span class="lg-alpha">ALPHA</span> α</div>
+              <div class="case-dpad"></div>
+            </div>
+
+            <!-- Dynamic LCD cover -->
+            <div class="lcd" id="lcd" aria-live="polite">
+              <div class="lcd-status">
+                <span class="st-left">
+                  <span class="ind" id="st-shift">S</span>
+                  <span class="ind" id="st-alpha">A</span>
+                  <span class="ind" id="st-hyp">HYP</span>
+                  <span class="ind" id="st-m">M</span>
+                  <span class="ind" id="st-sto">STO</span>
+                </span>
+                <span class="st-angle" id="st-angle">D</span>
+                <span class="st-right">
+                  <span class="st-math">Math</span>
+                  <span class="st-tri" id="st-tri"></span>
+                </span>
+              </div>
+              <div class="lcd-body" id="lcd-body">
+                <div class="input-scroll" id="input-scroll">
+                  <div class="input-track"><div class="input-line" id="input-line"></div></div>
+                </div>
+                <div class="result-line" id="result-line">
+                  <div class="result-scroll" id="result-scroll">
+                    <div class="result-inner" id="result-inner"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="lcd-off-label">OFF</div>
+            </div>
+
+            <!-- Clickable hotspots over every physical key -->
+            <div class="hotspots" id="hotspots"></div>
+          </div>
+          <div class="calc-shadow" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <nav class="tool-rail" aria-label="Calculator tools" data-i18n-aria-label="aria.tools">
+        <button class="tool-btn" id="history-open" type="button" aria-haspopup="dialog" aria-controls="history-backdrop">
+          <span class="tool-index">01</span>
+          <span class="tool-label" data-i18n="tools.history">History</span>
+          <span class="tool-badge" id="history-count">0</span>
+        </button>
+        <button class="tool-btn" id="help-open" type="button" aria-haspopup="dialog" aria-controls="help-backdrop">
+          <span class="tool-index">02</span>
+          <span class="tool-label" data-i18n="tools.help">Guide</span>
+        </button>
+        <button class="tool-btn" id="settings-open" type="button" aria-haspopup="dialog" aria-controls="settings-backdrop">
+          <span class="tool-index">03</span>
+          <span class="tool-label" data-i18n="tools.setup">Setup</span>
+        </button>
+      </nav>
+    </div>
+  </main>
+
+  <!-- MODE / SETUP dialog -->
+  <div class="modal-backdrop" id="settings-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker">COMP · Natural-V.P.A.M.</p>
+          <h3 id="settings-title">MODE / SETUP</h3>
+        </div>
+        <button class="icon-btn" id="settings-close" type="button" aria-label="Close" data-i18n-aria-label="aria.close">×</button>
+      </div>
+      <p class="modal-note" data-i18n-html="settings.note">Main mode <b>COMP</b> (calculate) is active. Angle, fraction display, skin and language are set here.</p>
+
+      <fieldset>
+        <legend data-i18n="settings.skin.legend">Skin</legend>
+        <label><input type="radio" name="skin" value="photo" checked><span data-i18n="settings.skin.photo">Photo — realistic Casio shell</span></label>
+        <label><input type="radio" name="skin" value="minimal"><span data-i18n="settings.skin.minimal">Minimal — clean CSS case</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="settings.lang.legend">Language</legend>
+        <label><input type="radio" name="lang" value="en" checked><span data-i18n="settings.lang.en">English</span></label>
+        <label><input type="radio" name="lang" value="ru"><span data-i18n="settings.lang.ru">Русский</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="settings.angle.legend">Angle unit</legend>
+        <label><input type="radio" name="angle" value="D" checked><span data-i18n="settings.angle.deg">Degrees (DEG) — default</span></label>
+        <label><input type="radio" name="angle" value="R"><span data-i18n="settings.angle.rad">Radians (RAD)</span></label>
+        <label><input type="radio" name="angle" value="G"><span data-i18n="settings.angle.grad">Gradians (GRAD)</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend data-i18n="settings.frac.legend">Exact fractions in results</legend>
+        <label><input type="radio" name="mixed" value="0" checked><span data-i18n="settings.frac.improper">Improper (5/3)</span></label>
+        <label><input type="radio" name="mixed" value="1"><span data-i18n="settings.frac.mixed">Mixed (1 2/3)</span></label>
+      </fieldset>
+
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="install-app" type="button" hidden data-i18n="settings.install">Install app</button>
+        <button class="btn" id="settings-done" type="button" data-i18n="settings.done">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help / field guide dialog -->
+  <div class="modal-backdrop" id="help-backdrop" hidden>
+    <div class="modal help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker">COMP · Natural-V.P.A.M.</p>
+          <h3 id="help-title" data-i18n="help.title">Field guide</h3>
+        </div>
+        <button class="icon-btn" id="help-close" type="button" aria-label="Close" data-i18n-aria-label="aria.close">×</button>
+      </div>
+
+      <p class="lead" data-i18n="brand.lead">A faithful Casio shell, live keys — and an exact math engine underneath: fractions, radicals, π, powers and trigonometry.</p>
+
+      <section class="panel-section">
+        <h2 data-i18n="examples.title">Try it</h2>
+        <div class="examples" id="examples">
+          <button class="chip" type="button" data-example="screen" data-i18n="examples.screen">3√3/2 + √2/3 — the screen example</button>
+          <button class="chip" type="button" data-example="fractions">1/2 + 1/3</button>
+          <button class="chip" type="button" data-example="nested">(1/2)/(3/4)</button>
+          <button class="chip" type="button" data-example="powers">2¹⁰ + √12</button>
+          <button class="chip" type="button" data-example="trig">sin²30° + cos²30°</button>
+          <button class="chip" type="button" data-example="square">(1 + √2)²</button>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <h2 data-i18n="features.title">What the engine can do</h2>
+        <ul class="features">
+          <li data-i18n-html="features.fractions"><b>Stacked fractions</b> — proper and mixed, any nesting, exact BigInt arithmetic.</li>
+          <li data-i18n-html="features.radicals"><b>Radicals and π</b> — <span class="eq">3√3/2 + √2/3 → (9√3 + 2√2)/6</span>, <span class="eq">1/(√3−1) → (1+√3)/2</span>.</li>
+          <li data-i18n-html="features.powers"><b>Powers, roots, logs</b> — x², x³, xʸ, ⁿ√, ∛, log, ln, logₐb, 10ˣ, eˣ.</li>
+          <li data-i18n-html="features.trig"><b>Trigonometry</b> — DEG/RAD/GRAD, exact values (sin 30° = 1/2, cos 30° = √3/2), inverse and hyperbolic.</li>
+          <li data-i18n-html="features.native"><b>Calculator-native</b> — S⇔D, Ans, memory M+/M−, variables A–F, X, Y, factorial, %, nPr/nCr, history.</li>
+        </ul>
+      </section>
+
+      <section class="panel-section">
+        <h2 data-i18n="tips.title">Tips</h2>
+        <dl class="tips">
+          <div>
+            <dt data-i18n="tips.frac.dt">Fraction</dt>
+            <dd data-i18n-html="tips.frac.dd">key <b>a/b</b>: type the numerator, then <kbd>↓</kbd> or <kbd>→</kbd> for the denominator. <kbd>Shift</kbd> + <b>a/b</b> gives a mixed number.</dd>
+          </div>
+          <div>
+            <dt data-i18n="tips.replay.dt">Replay pad</dt>
+            <dd data-i18n-html="tips.replay.dd"><kbd>▲</kbd> and <kbd>▼</kbd> move between the slots of a fraction, power or root — from denominator straight to numerator. History has its own button.</dd>
+          </div>
+          <div>
+            <dt data-i18n="tips.pow.dt">Power</dt>
+            <dd data-i18n-html="tips.pow.dd">type the base and press <b>xʸ</b> — the cursor jumps to the exponent. <kbd>→</kbd> at the end of the exponent leaves the template.</dd>
+          </div>
+          <div>
+            <dt data-i18n="tips.root.dt">Root</dt>
+            <dd data-i18n-html="tips.root.dd"><b>√</b> inserts a square root; <kbd>Shift</kbd>+<b>√</b> gives ∛; <kbd>Shift</kbd>+<b>xʸ</b> gives an nth root.</dd>
+          </div>
+          <div>
+            <dt data-i18n="tips.sd.dt">S⇔D</dt>
+            <dd data-i18n-html="tips.sd.dd">toggles exact form (fraction, √, π) and decimal. <kbd>Shift</kbd>+<b>S⇔D</b> switches mixed/improper fractions.</dd>
+          </div>
+          <div>
+            <dt data-i18n="tips.kb.dt">Keyboard</dt>
+            <dd data-i18n-html="tips.kb.dd"><kbd>0-9</kbd>, <kbd>+ - * /</kbd>, <kbd>( )</kbd>, <kbd>^</kbd>, <kbd>r</kbd> √, <kbd>f</kbd> fraction, <kbd>p</kbd> π, <kbd>s c t</kbd> sin/cos/tan, <kbd>!</kbd>, <kbd>%</kbd>.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <p class="help-foot" data-i18n-html="underCalc">Click the keys or type on your keyboard. <kbd>Enter</kbd> = «=», <kbd>Backspace</kbd> = DEL, <kbd>Esc</kbd> = AC.</p>
+
+      <div class="modal-actions">
+        <button class="btn" id="help-done" type="button" data-i18n="settings.done">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- History dialog -->
+  <div class="modal-backdrop" id="history-backdrop" hidden>
+    <div class="modal history-modal" role="dialog" aria-modal="true" aria-labelledby="history-title">
+      <div class="modal-head">
+        <div>
+          <p class="modal-kicker">COMP · Natural-V.P.A.M.</p>
+          <h3 id="history-title" data-i18n="history.title">History</h3>
+        </div>
+        <button class="icon-btn" id="history-close" type="button" aria-label="Close" data-i18n-aria-label="aria.close">×</button>
+      </div>
+      <p class="modal-note" data-i18n="history.note">Click an entry to load it back into the display.</p>
+      <ol class="history-list" id="history-list"></ol>
+      <p class="history-empty" id="history-empty" data-i18n="history.empty">No calculations yet.</p>
+      <div class="modal-actions">
+        <button class="btn btn-quiet" id="history-clear" type="button" data-i18n="history.clear">Clear history</button>
+        <button class="btn" id="history-done" type="button" data-i18n="settings.done">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/natural.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/keypad.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pwa.js"></script>
+</body>
+</html>
